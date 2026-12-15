@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { instagramUrl, phoneLabel, whatsappUrl } from '@/lib/format';
 import { GlobeIcon, InstagramIcon, WhatsAppIcon } from './Icons';
+import { OutLink } from './OutLink';
 
 export function useSite() {
   return useQuery({ queryKey: ['site'], queryFn: api.site, staleTime: 5 * 60_000 });
@@ -23,11 +24,9 @@ export function SiteHeader({ tone = 'sky' }: { tone?: 'sky' | 'white' }) {
           <Link to="/#sobre">Sobre</Link>
           <Link to="/#contato">Contato</Link>
         </nav>
-        {wa && (
-          <a className="btn btn--sea btn--sm" href={wa} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon /> <span className="hide-sm">Conversar</span>
-          </a>
-        )}
+        <OutLink className="btn btn--sea btn--sm" href={wa} pendingText="O WhatsApp será adicionado em breve.">
+          <WhatsAppIcon /> <span className="hide-sm">Conversar</span>
+        </OutLink>
       </div>
     </header>
   );
@@ -37,30 +36,24 @@ export function ContactLinks({ variant = 'row' }: { variant?: 'row' | 'stack' })
   const { data: site } = useSite();
   const wa = whatsappUrl(site, `Olá, ${site?.broker_name ?? 'Maria Tereza'}! Vim pelo seu site.`);
   const ig = instagramUrl(site);
-  if (!wa && !ig && !site?.website) return null;
+  const web = site?.website || null;
   return (
     <ul className={`contact-links contact-links--${variant}`}>
-      {wa && (
-        <li>
-          <a href={wa} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon /> <span>{phoneLabel(site!.whatsapp)}</span>
-          </a>
-        </li>
-      )}
-      {ig && (
-        <li>
-          <a href={ig} target="_blank" rel="noopener noreferrer">
-            <InstagramIcon /> <span>@{site!.instagram}</span>
-          </a>
-        </li>
-      )}
-      {site?.website && (
-        <li>
-          <a href={site.website} target="_blank" rel="noopener noreferrer">
-            <GlobeIcon /> <span>{site.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
-          </a>
-        </li>
-      )}
+      <li>
+        <OutLink href={wa} pendingText="O WhatsApp será adicionado em breve.">
+          <WhatsAppIcon /> <span>{site?.whatsapp ? phoneLabel(site.whatsapp) : 'WhatsApp'}</span>
+        </OutLink>
+      </li>
+      <li>
+        <OutLink href={ig} pendingText="O Instagram será adicionado em breve.">
+          <InstagramIcon /> <span>{site?.instagram ? `@${site.instagram}` : 'Instagram'}</span>
+        </OutLink>
+      </li>
+      <li>
+        <OutLink href={web} pendingText="O site será adicionado em breve.">
+          <GlobeIcon /> <span>{web ? web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : 'Site'}</span>
+        </OutLink>
+      </li>
     </ul>
   );
 }

@@ -7,6 +7,7 @@ import type { Stage } from '@/lib/types';
 import { PropertyCard } from '@/components/PropertyCard';
 import { ContactLinks, Shoreline, SiteFooter, SiteHeader, useSite } from '@/components/SiteChrome';
 import { WhatsAppIcon } from '@/components/Icons';
+import { OutLink } from '@/components/OutLink';
 
 export function HomePage() {
   const { data: site } = useSite();
@@ -36,11 +37,9 @@ export function HomePage() {
                 <a href="#imoveis" className="btn btn--sea">
                   Ver imóveis
                 </a>
-                {wa && (
-                  <a href={wa} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon /> Chamar no WhatsApp
-                  </a>
-                )}
+                <OutLink href={wa} className="btn btn--ghost" pendingText="O WhatsApp será adicionado em breve.">
+                  <WhatsAppIcon /> Chamar no WhatsApp
+                </OutLink>
               </div>
             </div>
             {hero && (
@@ -155,11 +154,9 @@ export function HomePage() {
           <div className="wrap contact__inner">
             <h2 className="contact__title">Encontrou um imóvel ou quer uma indicação?</h2>
             <p>Me mande uma mensagem com a praia, o tamanho e a faixa de valor que você procura.</p>
-            {wa && (
-              <a href={wa} className="btn btn--white" target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon /> Mandar mensagem
-              </a>
-            )}
+            <OutLink href={wa} className="btn btn--white" pendingText="O WhatsApp será adicionado em breve.">
+              <WhatsAppIcon /> Mandar mensagem
+            </OutLink>
             <ContactLinks />
           </div>
         </section>

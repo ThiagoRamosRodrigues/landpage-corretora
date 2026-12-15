@@ -405,7 +405,8 @@
   max-width: 52ch;
   color: #cfe7f1;
 }
-.contact .contact-links a {
+.contact .contact-links a,
+.contact .contact-links button {
   color: #fff;
 }
 
@@ -420,7 +421,12 @@
 .contact-links--stack {
   flex-direction: column;
 }
-.contact-links a {
+.contact-links a,
+.contact-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -428,7 +434,8 @@
   text-decoration: none;
   font-weight: 500;
 }
-.contact-links a:hover span {
+.contact-links a:hover span,
+.contact-links button:hover span {
   text-decoration: underline;
 }
 
@@ -453,7 +460,8 @@
 .site-footer .contact-links {
   justify-content: end;
 }
-.site-footer .contact-links a {
+.site-footer .contact-links a,
+.site-footer .contact-links button {
   color: #fff;
 }
 .site-footer__fine {

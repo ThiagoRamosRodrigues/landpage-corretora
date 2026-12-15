@@ -8,6 +8,7 @@ import { PropertyCard } from '@/components/PropertyCard';
 import { SiteFooter, SiteHeader, useSite } from '@/components/SiteChrome';
 import { GridIcon, InstagramIcon, PinIcon, ShareIcon, WaveCheck, WhatsAppIcon } from '@/components/Icons';
 import { useToast } from '@/components/Toast';
+import { OutLink } from '@/components/OutLink';
 import { NotFoundPage } from './NotFoundPage';
 
 export function PropertyPage() {
@@ -153,18 +154,12 @@ export function PropertyPage() {
               <div className="contact-card">
                 <p className="contact-card__price">{priceLabel(p)}</p>
                 <p className="contact-card__note">Tabela, plantas e condições de pagamento pelo WhatsApp.</p>
-                {wa ? (
-                  <a href={wa} className="btn btn--sea btn--block" target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon /> Quero saber mais
-                  </a>
-                ) : (
-                  <p className="contact-card__note">Contato disponível em breve.</p>
-                )}
-                {ig && (
-                  <a href={ig} className="btn btn--ghost btn--block" target="_blank" rel="noopener noreferrer">
-                    <InstagramIcon /> Ver no Instagram
-                  </a>
-                )}
+                <OutLink href={wa} className="btn btn--sea btn--block" pendingText="O WhatsApp será adicionado em breve.">
+                  <WhatsAppIcon /> Quero saber mais
+                </OutLink>
+                <OutLink href={ig} className="btn btn--ghost btn--block" pendingText="O Instagram será adicionado em breve.">
+                  <InstagramIcon /> Ver no Instagram
+                </OutLink>
                 <p className="contact-card__who">
                   Atendimento com {site?.broker_name ?? 'Maria Tereza'}
                   {site?.creci ? `, CRECI ${site.creci}` : ''}
@@ -187,11 +182,9 @@ export function PropertyPage() {
           </section>
         )}
 
-        {wa && (
-          <a href={wa} className="sticky-cta btn btn--sea" target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon /> Quero saber mais
-          </a>
-        )}
+        <OutLink href={wa} className="sticky-cta btn btn--sea" pendingText="O WhatsApp será adicionado em breve.">
+          <WhatsAppIcon /> Quero saber mais
+        </OutLink>
       </main>
       <SiteFooter />
       {open !== null && <Lightbox photos={p.photos} index={open} title={p.title} onIndex={setOpen} onClose={() => setOpen(null)} />}
