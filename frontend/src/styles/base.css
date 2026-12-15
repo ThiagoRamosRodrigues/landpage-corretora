@@ -1,0 +1,239 @@
+/* Paleta de praia: espuma, céu, raso, mar, fundo do mar e um toque de areia. */
+:root {
+  --foam: #ffffff;
+  --sky: #dceff6;
+  --sky-2: #c4e4f0;
+  --shallow: #9acfe3;
+  --sea: #0d5b7a;
+  --sea-dark: #0a4862;
+  --deep: #0b2d3b;
+  --sand: #eee5d3;
+  --sand-2: #f7f2e8;
+  --muted: #557080;
+  --line: #d8e6ec;
+  --danger: #b4332e;
+  --ok: #1d7a5a;
+
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --text: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
+
+  --r-photo: 22px;
+  --r-ctl: 999px;
+  --r-panel: 14px;
+  --wrap: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--deep);
+  background: var(--foam);
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--shallow);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.wrap {
+  width: min(var(--wrap), 100% - 40px);
+  margin-inline: auto;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .hide-sm {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-ctl);
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.btn--sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.btn--block {
+  width: 100%;
+}
+.btn--sea {
+  background: var(--sea);
+  color: #fff;
+}
+.btn--sea:hover:not(:disabled) {
+  background: var(--sea-dark);
+}
+.btn--ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--sea) 35%, transparent);
+  color: var(--sea);
+}
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--sea);
+  background: color-mix(in srgb, var(--sky) 55%, transparent);
+}
+.btn--white {
+  background: #fff;
+  color: var(--sea);
+}
+.btn--white:hover {
+  background: var(--sand-2);
+}
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--sky);
+  color: var(--deep);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.icon-btn--sm {
+  width: 32px;
+  height: 32px;
+}
+.icon-btn--danger:hover:not(:disabled) {
+  background: #fbe9e8;
+  color: var(--danger);
+}
+.icon-btn--light {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+.icon-btn--light:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #fff !important;
+}
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Avisos */
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  z-index: 100;
+  width: min(420px, calc(100% - 32px));
+}
+.toast {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 10px 30px -10px rgba(11, 45, 59, 0.5);
+  animation: toast-in 0.2s ease-out;
+}
+.toast--error {
+  background: var(--danger);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
