@@ -27,7 +27,7 @@ export function ConfirmDialog({ title, body, confirmLabel, busy, onConfirm, onCa
             Cancelar
           </button>
           <button className="btn btn--danger" onClick={onConfirm} disabled={busy}>
-            {busy ? 'Excluindo…' : confirmLabel}
+            {busy ? 'Aguarde…' : confirmLabel}
           </button>
         </div>
       </div>

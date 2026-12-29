@@ -12,13 +12,13 @@ from .auth import cookie_kwargs, hash_password
 from .config import settings
 from .db import DatabaseUnavailable, open_db
 from .http import ApiError, respond
-from .routes import admin, auth, metrics, public, web
+from .routes import admin, auth, metrics, public, users, web
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 log = logging.getLogger("crm")
 
 app = FastAPI(title="Corretora — catálogo de imóveis", docs_url=None, redoc_url=None, openapi_url=None)
-for module in (public, auth, admin, metrics):
+for module in (public, auth, admin, metrics, users):
     app.include_router(module.router, prefix="/api")
 app.include_router(web.router)  # por último: tem a rota que pega todo o resto
 
@@ -47,7 +47,8 @@ def apply_migrations() -> list[str]:
                     db.execute("INSERT INTO schema_migrations (name) VALUES (%s)", (path.name,))
                 applied.append(path.name)
             # Primeiro acesso: cria o usuário do admin a partir de ADMIN_EMAIL / ADMIN_PASSWORD.
-            if settings.admin_email and settings.admin_password and not db.scalar("SELECT 1 FROM users LIMIT 1"):
+            if settings.admin_email and settings.admin_password and not db.scalar(
+                    "SELECT 1 FROM users WHERE password_hash <> '' LIMIT 1"):
                 db.execute(
                     "INSERT INTO users (name, email, password_hash) VALUES (%s, %s, %s)",
                     (settings.admin_name, settings.admin_email, hash_password(settings.admin_password)),

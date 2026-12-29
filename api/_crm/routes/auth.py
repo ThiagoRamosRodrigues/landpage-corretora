@@ -51,6 +51,8 @@ async def change_password(request: Request, user: dict = Depends(admin_auth), db
     row = db.one("SELECT password_hash FROM users WHERE id = %s", (user["id"],))
     if not row or not verify_password(current, row["password_hash"]):
         raise ApiError(422, "A senha atual não confere.")
+    if len(new.encode()) > 72:
+        raise ApiError(422, "A nova senha é longa demais. Use até 72 caracteres.")
     if len(new) < 8:
         raise ApiError(422, "A nova senha precisa ter pelo menos 8 caracteres.")
     db.execute("UPDATE users SET password_hash = %s WHERE id = %s", (hash_password(new), user["id"]))

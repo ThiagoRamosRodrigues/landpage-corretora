@@ -43,6 +43,11 @@ export interface User {
   email: string;
 }
 
+export interface AccessUser extends User {
+  /** false = ainda não definiu a senha. */
+  ready: boolean;
+}
+
 export const api = {
   site: () => request<SiteSettings>('GET', '/site'),
   properties: () => request<Property[]>('GET', '/properties'),
@@ -53,6 +58,7 @@ export const api = {
 
   me: () => request<User>('GET', '/auth/me'),
   login: (email: string, password: string) => request<User>('POST', '/auth/login', { email, password }),
+  useLink: (token: string, password: string) => request<User>('POST', '/auth/password-link', { token, password }),
   logout: () => request<void>('POST', '/auth/logout'),
   changePassword: (current_password: string, new_password: string) =>
     request<void>('PUT', '/auth/password', { current_password, new_password }),
@@ -72,6 +78,10 @@ export const api = {
     },
     reorderPhotos: (id: number, ids: number[]) => request<Property>('PUT', `/admin/properties/${id}/photos/order`, { ids }),
     removePhoto: (id: number, photoId: number) => request<Property>('DELETE', `/admin/properties/${id}/photos/${photoId}`),
+    users: () => request<AccessUser[]>('GET', '/admin/users'),
+    addUser: (name: string, email: string) => request<AccessUser[]>('POST', '/admin/users', { name, email }),
+    removeUser: (id: number) => request<AccessUser[]>('DELETE', `/admin/users/${id}`),
+    passwordLink: (id: number) => request<{ url: string }>('POST', `/admin/users/${id}/link`),
     metrics: (days: number) => request<Metrics>('GET', `/admin/metrics?days=${days}`),
     site: () => request<SiteSettings>('GET', '/admin/site'),
     saveSite: (data: Partial<SiteSettings>) => request<SiteSettings>('PUT', '/admin/site', data),

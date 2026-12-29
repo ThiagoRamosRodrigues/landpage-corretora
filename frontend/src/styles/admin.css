@@ -592,3 +592,41 @@
     font-size: 14px;
   }
 }
+
+/* Quem tem acesso */
+.access {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.access li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.access__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 15px;
+}
+.access__link {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.access__link input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.access__add {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}

@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { phoneLabel, safeImg } from '@/lib/format';
 import { compressImage } from '@/lib/image';
 import type { SiteSettings } from '@/lib/types';
+import { AccessPanel } from './AccessPanel';
 import { useToast } from '@/components/Toast';
 
 const EMPTY: SiteSettings = { broker_name: '', creci: '', headline: '', about: '', approach: '', email: '', google_verification: '', whatsapp: '', instagram: '', facebook: '', full_name: '', website: '', photo_url: '' };
@@ -141,6 +142,7 @@ export function AdminSitePage() {
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => e.target.files?.[0] && uploadPhoto(e.target.files[0])} />
           </section>
           <PasswordPanel />
+          <AccessPanel />
         </div>
       </div>
     </>

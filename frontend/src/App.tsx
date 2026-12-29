@@ -9,6 +9,7 @@ import { AdminLayout } from './pages/admin/AdminLayout';
 import { AdminListPage } from './pages/admin/AdminListPage';
 import { AdminEditorPage } from './pages/admin/AdminEditorPage';
 import { AdminMetricsPage } from './pages/admin/AdminMetricsPage';
+import { SetPasswordPage } from './pages/admin/SetPasswordPage';
 import { AdminSitePage } from './pages/admin/AdminSitePage';
 
 function ScrollToTop() {
@@ -35,6 +36,7 @@ export function App() {
         <Route path="/imovel/:slug" element={<PropertyPage />} />
         {/* zona sul, zona norte, avaliação: slug desconhecido mostra "não encontrada" */}
         <Route path="/:slug" element={<LocalPage />} />
+        <Route path="/admin/senha" element={<SetPasswordPage />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminListPage />} />
           <Route path="imovel/novo" element={<AdminEditorPage />} />
