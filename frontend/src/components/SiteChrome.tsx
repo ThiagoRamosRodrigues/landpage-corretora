@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { instagramUrl, phoneLabel, whatsappUrl } from '@/lib/format';
-import { GlobeIcon, InstagramIcon, WhatsAppIcon } from './Icons';
+import { ContactButton } from './ContactButton';
+import { GlobeIcon, InstagramIcon, MailIcon, WhatsAppIcon } from './Icons';
 import { OutLink } from './OutLink';
 
 export function useSite() {
@@ -11,7 +12,6 @@ export function useSite() {
 
 export function SiteHeader({ tone = 'sky' }: { tone?: 'sky' | 'white' }) {
   const { data: site } = useSite();
-  const wa = whatsappUrl(site, `Olá, ${site?.broker_name ?? 'Maria Tereza'}! Vim pelo seu site e quero saber mais sobre os imóveis.`);
   return (
     <header className={`site-header site-header--${tone}`}>
       <div className="wrap site-header__row">
@@ -24,9 +24,7 @@ export function SiteHeader({ tone = 'sky' }: { tone?: 'sky' | 'white' }) {
           <Link to="/#sobre">Sobre</Link>
           <Link to="/#contato">Contato</Link>
         </nav>
-        <OutLink className="btn btn--sea btn--sm" href={wa} pendingText="O WhatsApp será adicionado em breve.">
-          <WhatsAppIcon /> <span className="hide-sm">Conversar</span>
-        </OutLink>
+        <ContactButton className="btn btn--sea btn--sm" label="Conversar" message="Vim pelo seu site e quero saber mais sobre os imóveis." hideLabelOnPhone />
       </div>
     </header>
   );
@@ -44,6 +42,13 @@ export function ContactLinks({ variant = 'row' }: { variant?: 'row' | 'stack' })
           <WhatsAppIcon /> <span>{site?.whatsapp ? phoneLabel(site.whatsapp) : 'WhatsApp'}</span>
         </OutLink>
       </li>
+      {site?.email && (
+        <li>
+          <OutLink href={`mailto:${site.email}`}>
+            <MailIcon /> <span>{site.email}</span>
+          </OutLink>
+        </li>
+      )}
       <li>
         <OutLink href={ig} pendingText="O Instagram será adicionado em breve.">
           <InstagramIcon /> <span>{site?.instagram ? `@${site.instagram}` : 'Instagram'}</span>
@@ -58,8 +63,13 @@ export function ContactLinks({ variant = 'row' }: { variant?: 'row' | 'stack' })
   );
 }
 
+export function usePages() {
+  return useQuery({ queryKey: ['pages'], queryFn: api.pages, staleTime: Infinity });
+}
+
 export function SiteFooter() {
   const { data: site } = useSite();
+  const { data: pages } = usePages();
   return (
     <footer className="site-footer">
       <div className="wrap site-footer__row">
@@ -68,6 +78,15 @@ export function SiteFooter() {
           <p>Corretora de imóveis{site?.creci ? `, CRECI ${site.creci}` : ''}</p>
         </div>
         <ContactLinks />
+        {pages && (
+          <ul className="footer-pages">
+            {pages.map((p) => (
+              <li key={p.slug}>
+                <Link to={`/${p.slug}`}>{p.nav}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="site-footer__fine">
           Imagens e informações fornecidas pelas construtoras, sujeitas a alteração. <Link to="/admin">Área da corretora</Link>
         </p>

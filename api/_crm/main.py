@@ -12,7 +12,7 @@ from .auth import cookie_kwargs, hash_password
 from .config import settings
 from .db import DatabaseUnavailable, open_db
 from .http import ApiError, respond
-from .routes import admin, auth, public
+from .routes import admin, auth, public, web
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 log = logging.getLogger("crm")
@@ -20,6 +20,7 @@ log = logging.getLogger("crm")
 app = FastAPI(title="Corretora — catálogo de imóveis", docs_url=None, redoc_url=None, openapi_url=None)
 for module in (public, auth, admin):
     app.include_router(module.router, prefix="/api")
+app.include_router(web.router)  # por último: tem a rota que pega todo o resto
 
 MIGRATIONS_DIR = Path(__file__).parent / "migrations"
 MIGRATE_LOCK = 7310222

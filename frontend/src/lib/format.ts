@@ -36,6 +36,11 @@ export function whatsappUrl(site: SiteSettings | undefined, text: string): strin
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
+export function mailUrl(site: SiteSettings | undefined, text: string): string | null {
+  if (!site?.email) return null;
+  return `mailto:${site.email}?subject=${encodeURIComponent('Contato pelo site')}&body=${encodeURIComponent(text)}`;
+}
+
 export function instagramUrl(site: SiteSettings | undefined): string | null {
   return site?.instagram ? `https://instagram.com/${site.instagram}` : null;
 }
@@ -51,4 +56,10 @@ export function phoneLabel(digits: string): string {
 export function safeImg(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
   return /^https?:\/\//i.test(url) || url.startsWith('/') ? url : undefined;
+}
+
+/** Título da página do imóvel. Igual ao de property_page() em api/_crm/routes/web.py. */
+export function seoTitle(p: Property): string {
+  const rooms = /^\d+$/.test(p.bedrooms) && p.bedrooms !== '1' ? ` de ${p.bedrooms} quartos` : '';
+  return `${p.title}: ${p.kind.toLowerCase()}${rooms} em ${p.city}${p.neighborhood ? ` (${p.neighborhood})` : ''}`;
 }

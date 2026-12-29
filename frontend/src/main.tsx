@@ -16,6 +16,18 @@ const queryClient = new QueryClient({
   },
 });
 
+// Dados que o servidor já mandou no HTML: a primeira tela sai pronta. updatedAt 0 = busca a versão nova em seguida.
+const seed = document.getElementById('initial-data')?.textContent;
+if (seed) {
+  const d = JSON.parse(seed);
+  const put = (key: unknown[], value: unknown) => value && queryClient.setQueryData(key, value, { updatedAt: 0 });
+  put(['site'], d.site);
+  put(['properties'], d.properties);
+  put(['pages'], d.pages);
+  if (d.property) put(['property', d.property.slug], d.property);
+  if (d.page) put(['page', d.page.slug], d.page);
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

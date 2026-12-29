@@ -121,11 +121,22 @@ async def save_site(request: Request, db: Db = Depends(get_db)):
     if website and not re.match(r"^https?://", website, re.I):
         website = "https://" + website
 
+    email = text("email", 190)
+    if email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        raise ApiError(422, "E-mail inválido.")
+    # Aceita o código puro ou a tag <meta ... content="..."> inteira copiada do Search Console.
+    verification = str(b.get("google_verification") or "").strip()
+    tag = re.search(r'content="([^"]+)"', verification)
+    verification = tag.group(1) if tag else verification
+    if not re.fullmatch(r"[\w-]{0,120}", verification):
+        raise ApiError(422, "Código do Google inválido. Cole a tag que o Search Console mostra.")
+
     db.execute(
         """UPDATE site_settings SET broker_name = %s, creci = %s, headline = %s, about = %s, whatsapp = %s,
-                  instagram = %s, website = %s, updated_at = (now() AT TIME ZONE 'UTC') WHERE id = 1""",
+                  instagram = %s, website = %s, email = %s, approach = %s,
+                  google_verification = %s, updated_at = (now() AT TIME ZONE 'UTC') WHERE id = 1""",
         (text("broker_name", 120) or "Maria Tereza", text("creci", 40), text("headline", 200), text("about", 2000),
-         whatsapp, instagram, website),
+         whatsapp, instagram, website, email, text("approach", 2000), verification),
     )
     return ok_data(db.one("SELECT * FROM site_settings WHERE id = 1"))
 

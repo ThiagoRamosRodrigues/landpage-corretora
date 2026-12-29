@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { PropertyPage } from './pages/PropertyPage';
+import { LocalPage } from './pages/LocalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminLayout } from './pages/admin/AdminLayout';
 import { AdminListPage } from './pages/admin/AdminListPage';
@@ -27,6 +28,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/imovel/:slug" element={<PropertyPage />} />
+        {/* zona sul, zona norte, avaliação: slug desconhecido mostra "não encontrada" */}
+        <Route path="/:slug" element={<LocalPage />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminListPage />} />
           <Route path="imovel/novo" element={<AdminEditorPage />} />

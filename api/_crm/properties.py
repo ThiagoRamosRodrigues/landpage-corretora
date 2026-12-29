@@ -15,7 +15,7 @@ UFS = {"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "
 
 COLUMNS = """p.id, p.slug, p.title, p.summary, p.description, p.stage, p.kind, p.city, p.state,
              p.neighborhood, p.developer, p.price, p.bedrooms, p.suites, p.parking, p.area,
-             p.features, p.published, p.featured, p.created_at, p.updated_at"""
+             p.features, p.legal, p.published, p.featured, p.created_at, p.updated_at"""
 
 
 def slugify(text: str) -> str:
@@ -37,12 +37,12 @@ def attach_photos(db: Db, rows: list[dict]) -> list[dict]:
         return rows
     ids = [r["id"] for r in rows]
     photos = db.all(
-        "SELECT id, property_id, url, position FROM property_photos WHERE property_id = ANY(%s) ORDER BY position, id",
+        "SELECT id, property_id, url, alt, position FROM property_photos WHERE property_id = ANY(%s) ORDER BY position, id",
         (ids,),
     )
     by_prop: dict[int, list[dict]] = {}
     for ph in photos:
-        by_prop.setdefault(ph["property_id"], []).append({"id": ph["id"], "url": ph["url"]})
+        by_prop.setdefault(ph["property_id"], []).append({"id": ph["id"], "url": ph["url"], "alt": ph["alt"]})
     for r in rows:
         r["photos"] = by_prop.get(r["id"], [])
         r["cover"] = r["photos"][0]["url"] if r["photos"] else None
@@ -127,6 +127,7 @@ def clean_payload(body: dict) -> dict[str, Any]:
         "parking": _small_int(body, "parking", "Vagas"),
         "area": _text(body, "area", 40, label="A área"),
         "features": features,
+        "legal": _text(body, "legal", 2000, label="O aviso legal"),
         "published": bool(body.get("published")),
         "featured": bool(body.get("featured")),
     }

@@ -22,6 +22,12 @@ class Settings:
         return env("DATABASE_URL") or env("POSTGRES_URL")
 
     @property
+    def site_url(self) -> str:
+        """Endereço oficial (canonical e sitemap). Com domínio próprio, defina SITE_URL."""
+        host = env("VERCEL_PROJECT_PRODUCTION_URL", "landpage-corretora.vercel.app")
+        return env("SITE_URL", f"https://{host}").rstrip("/")
+
+    @property
     def local_tz(self) -> str:
         return env("APP_TIMEZONE", "America/Recife")
 

@@ -14,7 +14,7 @@ const KINDS = ['Apartamento', 'Studio', 'Casa', 'Casa em condomínio', 'Flat', '
 const EMPTY: PropertyInput = {
   title: '', summary: '', description: '', stage: 'venda', kind: 'Apartamento', city: '', state: 'PE',
   neighborhood: '', developer: '', price: null, bedrooms: '', suites: null, parking: null, area: '',
-  features: [], published: false, featured: false,
+  features: [], legal: '', published: false, featured: false,
 };
 
 function toInput(p: Property): PropertyInput {
@@ -114,6 +114,10 @@ export function AdminEditorPage() {
             <label className="field">
               <span>Diferenciais</span>
               <textarea rows={5} value={featuresText} onChange={(e) => setFeaturesText(e.target.value)} placeholder={'Um por linha\nPiscina com prainha\nRooftop'} />
+            </label>
+            <label className="field">
+              <span>Aviso legal</span>
+              <textarea rows={3} value={form.legal} onChange={(e) => set('legal', e.target.value)} maxLength={2000} placeholder="Imagens ilustrativas, registro de incorporação…" />
             </label>
           </fieldset>
 

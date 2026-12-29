@@ -16,6 +16,12 @@ export const InstagramIcon = (p: P) => (
     <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
   </svg>
 );
+export const MailIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+    <path d="M4.5 7.5 12 13l7.5-5.5" />
+  </svg>
+);
 export const GlobeIcon = (p: P) => (
   <svg {...base} {...p}>
     <circle cx="12" cy="12" r="8.5" />

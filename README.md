@@ -20,6 +20,13 @@ frontend/public/seed/     capas iniciais (recortes do folheto, para trocar)
 vercel.json               build, rewrites da SPA e da /api
 ```
 
+## SEO
+
+- `/`, `/imovel/<slug>` e as páginas locais saem prontas em HTML da função Python (`api/_crm/routes/web.py`), com título, descrição, canonical, prévia de link e dados estruturados. `/admin` continua sendo só React (`app.html`).
+- O texto das páginas locais fica em `api/_crm/pages.py`. Página nova entra sozinha no menu, no rodapé e no `/sitemap.xml`.
+- Com domínio próprio, defina `SITE_URL=https://www.seudominio.com.br` na Vercel.
+- O código do Search Console é colado no admin, em **Dados do site**.
+
 As migrações rodam sozinhas na primeira requisição à API. Se o banco não tiver nenhum usuário, o admin é criado a partir de `ADMIN_EMAIL` e `ADMIN_PASSWORD`.
 
 ## Deploy (GitHub > Vercel)

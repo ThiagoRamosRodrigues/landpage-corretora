@@ -1,4 +1,4 @@
-import type { Property, SiteSettings } from './types';
+import type { LocalPageData, PageLink, Property, SiteSettings } from './types';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -47,6 +47,9 @@ export const api = {
   site: () => request<SiteSettings>('GET', '/site'),
   properties: () => request<Property[]>('GET', '/properties'),
   property: (slug: string) => request<Property>('GET', `/properties/${encodeURIComponent(slug)}`),
+
+  pages: () => request<PageLink[]>('GET', '/pages'),
+  page: (slug: string) => request<LocalPageData>('GET', `/pages/${encodeURIComponent(slug)}`),
 
   me: () => request<User>('GET', '/auth/me'),
   login: (email: string, password: string) => request<User>('POST', '/auth/login', { email, password }),

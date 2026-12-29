@@ -6,7 +6,7 @@ import { compressImage } from '@/lib/image';
 import type { SiteSettings } from '@/lib/types';
 import { useToast } from '@/components/Toast';
 
-const EMPTY: SiteSettings = { broker_name: '', creci: '', headline: '', about: '', whatsapp: '', instagram: '', website: '', photo_url: '' };
+const EMPTY: SiteSettings = { broker_name: '', creci: '', headline: '', about: '', approach: '', email: '', google_verification: '', whatsapp: '', instagram: '', website: '', photo_url: '' };
 
 export function AdminSitePage() {
   const qc = useQueryClient();
@@ -59,10 +59,14 @@ export function AdminSitePage() {
         <form className="editor__form" onSubmit={save}>
           <fieldset className="panel">
             <legend>Contato</legend>
-            <p className="muted small">Os botões do site só aparecem quando o campo está preenchido.</p>
+            <p className="muted small">Sem WhatsApp, os botões de contato do site abrem o e-mail.</p>
             <label className="field">
               <span>WhatsApp</span>
               <input inputMode="tel" value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} placeholder="(81) 99999-9999" />
+            </label>
+            <label className="field">
+              <span>E-mail</span>
+              <input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} maxLength={190} />
             </label>
             <label className="field">
               <span>Instagram</span>
@@ -92,6 +96,17 @@ export function AdminSitePage() {
             <label className="field">
               <span>Sobre você</span>
               <textarea rows={5} value={form.about} onChange={(e) => set('about', e.target.value)} maxLength={2000} />
+            </label>
+            <label className="field">
+              <span>Minha maneira de trabalhar</span>
+              <textarea rows={5} value={form.approach} onChange={(e) => set('approach', e.target.value)} maxLength={2000} />
+            </label>
+          </fieldset>
+          <fieldset className="panel">
+            <legend>Google</legend>
+            <label className="field">
+              <span>Código do Search Console</span>
+              <input value={form.google_verification} onChange={(e) => set('google_verification', e.target.value)} placeholder="Cole aqui a tag HTML de verificação" />
             </label>
           </fieldset>
           {err && (

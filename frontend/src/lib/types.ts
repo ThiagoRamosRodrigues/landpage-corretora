@@ -3,6 +3,7 @@ export type Stage = 'lancamento' | 'em_breve' | 'venda' | 'pronto' | 'aluguel';
 export interface Photo {
   id: number;
   url: string;
+  alt: string;
 }
 
 export interface Property {
@@ -23,6 +24,7 @@ export interface Property {
   parking: number | null;
   area: string;
   features: string[];
+  legal: string;
   published: boolean;
   featured: boolean;
   photos: Photo[];
@@ -36,8 +38,28 @@ export interface SiteSettings {
   creci: string;
   headline: string;
   about: string;
+  approach: string;
+  email: string;
+  google_verification: string;
   whatsapp: string;
   instagram: string;
   website: string;
   photo_url: string;
+}
+
+export interface PageLink {
+  slug: string;
+  nav: string;
+  teaser: string;
+}
+
+/** Página local (zona sul, zona norte, avaliação). O conteúdo vem de api/_crm/pages.py. */
+export interface LocalPageData extends PageLink {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  sections: { h2: string; items: [string, string][] }[];
+  faq: [string, string][];
+  zone: string[];
 }

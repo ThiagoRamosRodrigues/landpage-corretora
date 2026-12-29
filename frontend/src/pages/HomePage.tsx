@@ -2,15 +2,17 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { STAGE_LABEL, place, safeImg, whatsappUrl } from '@/lib/format';
+import { STAGE_LABEL, place, safeImg } from '@/lib/format';
 import type { Stage } from '@/lib/types';
 import { PropertyCard } from '@/components/PropertyCard';
-import { ContactLinks, Shoreline, SiteFooter, SiteHeader, useSite } from '@/components/SiteChrome';
-import { WhatsAppIcon } from '@/components/Icons';
-import { OutLink } from '@/components/OutLink';
+import { ContactLinks, Shoreline, SiteFooter, SiteHeader, usePages, useSite } from '@/components/SiteChrome';
+import { ContactButton } from '@/components/ContactButton';
+import { Paragraphs } from '@/components/Paragraphs';
+import { useSeo } from '@/lib/seo';
 
 export function HomePage() {
   const { data: site } = useSite();
+  const { data: pages } = usePages();
   const { data: list, isLoading, isError, refetch } = useQuery({ queryKey: ['properties'], queryFn: api.properties });
   const [city, setCity] = useState<string>('');
   const [stage, setStage] = useState<Stage | ''>('');
@@ -19,7 +21,8 @@ export function HomePage() {
   const stages = useMemo(() => Array.from(new Set((list ?? []).map((p) => p.stage))), [list]);
   const filtered = (list ?? []).filter((p) => (!city || p.city === city) && (!stage || p.stage === stage));
   const hero = (list ?? []).find((p) => p.featured && p.cover) ?? (list ?? []).find((p) => p.cover);
-  const wa = whatsappUrl(site, `Olá, ${site?.broker_name ?? 'Maria Tereza'}! Vim pelo seu site e quero ajuda para encontrar um imóvel.`);
+  const name = site?.broker_name ?? 'Maria Tereza';
+  useSeo(`Corretora de imóveis em Recife | ${name}`);
 
   return (
     <>
@@ -28,18 +31,15 @@ export function HomePage() {
         <section className="hero">
           <div className="wrap hero__grid">
             <div className="hero__copy">
-              <h1 className="hero__title">{site?.headline || 'Imóveis à beira-mar no litoral de Pernambuco e Alagoas'}</h1>
+              <h1 className="hero__title">{site?.headline || 'Imóveis em Recife, da zona sul à zona norte'}</h1>
               <p className="hero__lead">
-                Lançamentos, studios e apartamentos para morar ou alugar por temporada. Você fala direto comigo, do primeiro contato à
-                escritura.
+                Sou corretora de imóveis em Recife. Ajudo você a comprar, alugar ou avaliar um imóvel, do primeiro contato à escritura.
               </p>
               <div className="hero__actions">
                 <a href="#imoveis" className="btn btn--sea">
                   Ver imóveis
                 </a>
-                <OutLink href={wa} className="btn btn--ghost" pendingText="O WhatsApp será adicionado em breve.">
-                  <WhatsAppIcon /> Chamar no WhatsApp
-                </OutLink>
+                <ContactButton className="btn btn--ghost" label="Chamar no WhatsApp" message="Vim pelo seu site e quero ajuda para encontrar um imóvel." />
               </div>
             </div>
             {hero && (
@@ -67,7 +67,7 @@ export function HomePage() {
                 {cities.length > 1 && (
                   <div className="chips">
                     <button className={`chip ${city === '' ? 'is-on' : ''}`} onClick={() => setCity('')} aria-pressed={city === ''}>
-                      Todas as praias
+                      Todas as cidades
                     </button>
                     {cities.map((c) => (
                       <button key={c} className={`chip ${city === c ? 'is-on' : ''}`} onClick={() => setCity(c)} aria-pressed={city === c}>
@@ -113,7 +113,7 @@ export function HomePage() {
           )}
           {list && filtered.length === 0 && (
             <p className="notice">
-              {list.length === 0 ? 'Os imóveis estão sendo cadastrados. Me chame no WhatsApp para saber das opções.' : 'Nenhum imóvel com esses filtros.'}
+              {list.length === 0 ? 'Os imóveis estão sendo cadastrados. Me mande uma mensagem para saber das opções.' : 'Nenhum imóvel com esses filtros.'}
             </p>
           )}
           {filtered.length > 0 && (
@@ -125,10 +125,28 @@ export function HomePage() {
           )}
         </section>
 
+        {pages && (
+          <section className="areas wrap" aria-labelledby="areas-title">
+            <h2 id="areas-title" className="section-title">
+              Onde e como eu atendo
+            </h2>
+            <ul className="areas__list">
+              {pages.map((p) => (
+                <li key={p.slug}>
+                  <Link to={`/${p.slug}`}>
+                    <strong>{p.nav}</strong>
+                    <span>{p.teaser}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section id="sobre" className="about wrap">
           <div className="about__photo">
             {safeImg(site?.photo_url) ? (
-              <img src={safeImg(site?.photo_url)} alt={site?.broker_name} />
+              <img src={safeImg(site?.photo_url)} alt={`${name}, corretora de imóveis em Recife`} loading="lazy" />
             ) : (
               <div className="about__monogram" aria-hidden="true">
                 {(site?.broker_name ?? 'Maria Tereza')
@@ -145,7 +163,13 @@ export function HomePage() {
               {site?.broker_name ?? 'Maria Tereza'}
               {site?.creci && <span>CRECI {site.creci}</span>}
             </p>
-            {site?.about && <p className="about__bio">{site.about}</p>}
+            {site?.about && <Paragraphs className="about__bio" text={site.about} />}
+            {site?.approach && (
+              <>
+                <h3 className="about__h3">Minha maneira de trabalhar</h3>
+                <Paragraphs className="about__bio" text={site.approach} />
+              </>
+            )}
           </div>
         </section>
 
@@ -153,10 +177,8 @@ export function HomePage() {
           <Shoreline className="contact__shore" />
           <div className="wrap contact__inner">
             <h2 className="contact__title">Encontrou um imóvel ou quer uma indicação?</h2>
-            <p>Me mande uma mensagem com a praia, o tamanho e a faixa de valor que você procura.</p>
-            <OutLink href={wa} className="btn btn--white" pendingText="O WhatsApp será adicionado em breve.">
-              <WhatsAppIcon /> Mandar mensagem
-            </OutLink>
+            <p>Me mande uma mensagem com o bairro ou a praia, o tamanho e a faixa de valor que você procura.</p>
+            <ContactButton className="btn btn--white" label="Mandar mensagem" message="Vim pelo seu site e quero ajuda para encontrar um imóvel." />
             <ContactLinks />
           </div>
         </section>

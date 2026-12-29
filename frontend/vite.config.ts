@@ -13,7 +13,14 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     base: '/',
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-    build: { outDir: '../dist', emptyOutDir: true, assetsDir: 'static', target: 'es2020' },
+    build: { outDir: '../dist', emptyOutDir: true, assetsDir: 'static', target: 'es2020',
+      cssCodeSplit: false,
+      // Nome fixo: o HTML montado em api/_crm/routes/web.py aponta para estes dois arquivos.
+      rollupOptions: { output: {
+        entryFileNames: 'static/app.js',
+        assetFileNames: (a) => (a.names?.some((n) => n.endsWith('.css')) ? 'static/app.css' : 'static/[name]-[hash][extname]'),
+      } },
+    },
     server: {
       port: 5173,
       proxy: { '/api': { target, changeOrigin: true, cookieDomainRewrite: '' } },

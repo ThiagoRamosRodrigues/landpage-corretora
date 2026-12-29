@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { STAGE_LABEL, instagramUrl, place, priceLabel, safeImg, specs, whatsappUrl } from '@/lib/format';
+import { STAGE_LABEL, instagramUrl, place, priceLabel, safeImg, seoTitle, specs } from '@/lib/format';
+import { useSeo } from '@/lib/seo';
+import { ContactButton } from '@/components/ContactButton';
 import { Lightbox } from '@/components/Lightbox';
 import { PropertyCard } from '@/components/PropertyCard';
 import { SiteFooter, SiteHeader, useSite } from '@/components/SiteChrome';
-import { GridIcon, InstagramIcon, PinIcon, ShareIcon, WaveCheck, WhatsAppIcon } from '@/components/Icons';
+import { GridIcon, InstagramIcon, PinIcon, ShareIcon, WaveCheck } from '@/components/Icons';
 import { useToast } from '@/components/Toast';
 import { OutLink } from '@/components/OutLink';
 import { NotFoundPage } from './NotFoundPage';
@@ -19,9 +21,7 @@ export function PropertyPage() {
   const { data: all } = useQuery({ queryKey: ['properties'], queryFn: api.properties });
   const [open, setOpen] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (p) document.title = `${p.title} em ${p.city} · ${site?.broker_name ?? 'Maria Tereza'}`;
-  }, [p, site?.broker_name]);
+  useSeo(p && seoTitle(p), p?.summary);
 
   if ((error as { status?: number } | null)?.status === 404) return <NotFoundPage />;
 
@@ -37,7 +37,7 @@ export function PropertyPage() {
   }
 
   const sp = specs(p);
-  const wa = whatsappUrl(site, `Olá, ${site?.broker_name ?? 'Maria Tereza'}! Tenho interesse no ${p.title} (${p.city}/${p.state}). ${window.location.href}`);
+  const message = `Tenho interesse no ${p.title} (${p.city}/${p.state}). ${window.location.href}`;
   const ig = instagramUrl(site);
   const others = (all ?? []).filter((x) => x.id !== p.id).slice(0, 3);
   const shown = p.photos.slice(0, 5);
@@ -93,7 +93,7 @@ export function PropertyPage() {
             <div className={`mosaic mosaic--${Math.min(shown.length, 5)}`}>
               {shown.map((ph, i) => (
                 <button key={ph.id} className="mosaic__item" onClick={() => setOpen(i)} aria-label={`Abrir foto ${i + 1}`}>
-                  <img src={safeImg(ph.url)} alt={i === 0 ? p.title : ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                  <img src={safeImg(ph.url)} alt={ph.alt || `${p.title}, foto ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} />
                 </button>
               ))}
               {p.photos.length > 1 && (
@@ -148,15 +148,14 @@ export function PropertyPage() {
                   </dl>
                 </section>
               )}
+              {p.legal && <p className="legal">{p.legal}</p>}
             </article>
 
             <aside className="detail__aside">
               <div className="contact-card">
                 <p className="contact-card__price">{priceLabel(p)}</p>
-                <p className="contact-card__note">Tabela, plantas e condições de pagamento pelo WhatsApp.</p>
-                <OutLink href={wa} className="btn btn--sea btn--block" pendingText="O WhatsApp será adicionado em breve.">
-                  <WhatsAppIcon /> Quero saber mais
-                </OutLink>
+                <p className="contact-card__note">Tabela, plantas e condições de pagamento direto comigo.</p>
+                <ContactButton className="btn btn--sea btn--block" label="Quero saber mais" message={message} />
                 <OutLink href={ig} className="btn btn--ghost btn--block" pendingText="O Instagram será adicionado em breve.">
                   <InstagramIcon /> Ver no Instagram
                 </OutLink>
@@ -182,9 +181,7 @@ export function PropertyPage() {
           </section>
         )}
 
-        <OutLink href={wa} className="sticky-cta btn btn--sea" pendingText="O WhatsApp será adicionado em breve.">
-          <WhatsAppIcon /> Quero saber mais
-        </OutLink>
+        <ContactButton className="sticky-cta btn btn--sea" label="Quero saber mais" message={message} />
       </main>
       <SiteFooter />
       {open !== null && <Lightbox photos={p.photos} index={open} title={p.title} onIndex={setOpen} onClose={() => setOpen(null)} />}

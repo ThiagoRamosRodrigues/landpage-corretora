@@ -6,7 +6,7 @@
   "description": "Catálogo de imóveis e admin da corretora — React + Vite",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node -e \"require('fs').renameSync('../dist/index.html','../dist/app.html')\"",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit"
   },
