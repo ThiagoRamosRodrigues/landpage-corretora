@@ -1,4 +1,4 @@
-import type { LocalPageData, PageLink, Property, SiteSettings } from './types';
+import type { LocalPageData, Metrics, PageLink, Property, SiteSettings } from './types';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -72,6 +72,7 @@ export const api = {
     },
     reorderPhotos: (id: number, ids: number[]) => request<Property>('PUT', `/admin/properties/${id}/photos/order`, { ids }),
     removePhoto: (id: number, photoId: number) => request<Property>('DELETE', `/admin/properties/${id}/photos/${photoId}`),
+    metrics: (days: number) => request<Metrics>('GET', `/admin/metrics?days=${days}`),
     site: () => request<SiteSettings>('GET', '/admin/site'),
     saveSite: (data: Partial<SiteSettings>) => request<SiteSettings>('PUT', '/admin/site', data),
     sitePhoto: (file: Blob) => {

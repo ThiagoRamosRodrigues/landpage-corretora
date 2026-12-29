@@ -68,3 +68,23 @@ export interface LocalPageData extends PageLink {
   sections: { h2: string; items: [string, string][] }[];
   faq: [string, string][];
 }
+
+export interface MetricRow {
+  visits: number;
+  views: number;
+  whatsapp: number;
+  others: number;
+  source?: string;
+  path?: string;
+  title?: string;
+  day?: string;
+}
+
+export interface Metrics {
+  days: number;
+  since: string | null;
+  total: MetricRow;
+  sources: MetricRow[];
+  pages: MetricRow[];
+  daily: MetricRow[];
+}

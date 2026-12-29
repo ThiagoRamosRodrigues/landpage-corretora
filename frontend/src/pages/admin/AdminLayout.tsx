@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ignoreThisBrowser } from '@/lib/track';
 import { api, ApiError, SESSION_EXPIRED_EVENT } from '@/lib/api';
 
 export function AdminLayout() {
@@ -13,6 +14,10 @@ export function AdminLayout() {
     window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
   }, [qc]);
+
+  useEffect(() => {
+    if (user) ignoreThisBrowser();
+  }, [user]);
 
   if (isLoading) return <div className="admin-loading">Carregando…</div>;
   if (!user || (error as ApiError | null)?.status === 401) return <LoginScreen />;
@@ -34,6 +39,7 @@ export function AdminLayout() {
             <NavLink to="/admin" end>
               Imóveis
             </NavLink>
+            <NavLink to="/admin/resultados">Resultados</NavLink>
             <NavLink to="/admin/site">Dados do site</NavLink>
           </nav>
           <div className="admin-bar__end">

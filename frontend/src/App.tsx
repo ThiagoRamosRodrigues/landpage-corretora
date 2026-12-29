@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { track } from './lib/track';
 import { HomePage } from './pages/HomePage';
 import { PropertyPage } from './pages/PropertyPage';
 import { LocalPage } from './pages/LocalPage';
@@ -7,6 +8,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminLayout } from './pages/admin/AdminLayout';
 import { AdminListPage } from './pages/admin/AdminListPage';
 import { AdminEditorPage } from './pages/admin/AdminEditorPage';
+import { AdminMetricsPage } from './pages/admin/AdminMetricsPage';
 import { AdminSitePage } from './pages/admin/AdminSitePage';
 
 function ScrollToTop() {
@@ -18,6 +20,9 @@ function ScrollToTop() {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
+  useEffect(() => {
+    if (!pathname.startsWith('/admin')) track('view');
+  }, [pathname]);
   return null;
 }
 
@@ -34,6 +39,7 @@ export function App() {
           <Route index element={<AdminListPage />} />
           <Route path="imovel/novo" element={<AdminEditorPage />} />
           <Route path="imovel/:id" element={<AdminEditorPage />} />
+          <Route path="resultados" element={<AdminMetricsPage />} />
           <Route path="site" element={<AdminSitePage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />

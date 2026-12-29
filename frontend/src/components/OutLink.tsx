@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { trackLink } from '@/lib/track';
 import { useToast } from './Toast';
 
 interface Props {
@@ -19,7 +20,7 @@ export function OutLink({ href, className, children, label, pendingText = 'Este 
   const toast = useToast();
   if (href) {
     return (
-      <a href={href} aria-label={label} className={className} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+      <a onClick={() => trackLink(href)} href={href} aria-label={label} className={className} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
         {children}
       </a>
     );
