@@ -16,7 +16,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from ..config import settings
 from ..db import open_db
 from ..http import ApiError, respond, to_json_safe
-from ..pages import page_links, public_page
+from ..pages import in_area, page_links, public_page
 from ..properties import get_property, list_properties
 from .public import read_site
 
@@ -45,6 +45,13 @@ def paragraphs(text: str) -> str:
     return "".join(f"<p>{e(p.strip())}</p>" for p in (text or "").split("\n\n") if p.strip())
 
 
+def thumb(url: str) -> str:
+    """Versão leve (800 px, webp) das fotos de /seed. Fotos enviadas pelo admin ficam como estão."""
+    if url.startswith("/seed/") and url.endswith(".jpg"):
+        return "/seed/p/" + url[len("/seed/"):-4] + ".webp"
+    return url
+
+
 def place(p: dict) -> str:
     return ", ".join(x for x in (p["neighborhood"], p["city"], p["state"]) if x)
 
@@ -55,7 +62,7 @@ def clip(text: str, limit: int = 158) -> str:
 
 
 def shell(*, title: str, desc: str, path: str, body: str = "", image: str = OG_IMAGE, ld: list | None = None,
-          initial: dict | None = None, site: dict | None = None, status: int = 200, index: bool = True) -> HTMLResponse:
+          initial: dict | None = None, site: dict | None = None, preload: str | None = None, status: int = 200, index: bool = True) -> HTMLResponse:
     url = settings.site_url + path
     head = [f"<title>{e(title)}</title>", f'<meta name="description" content="{e(desc)}" />']
     if index:
@@ -68,6 +75,8 @@ def shell(*, title: str, desc: str, path: str, body: str = "", image: str = OG_I
     head.append('<meta name="twitter:card" content="summary_large_image" />')
     if site and site.get("google_verification"):
         head.append(f'<meta name="google-site-verification" content="{e(site["google_verification"])}" />')
+    if preload:
+        head.append(f'<link rel="preload" as="image" href="{e(preload)}" fetchpriority="high" />')
     if ld:
         head.append(f'<script type="application/ld+json">{json_script({"@context": "https://schema.org", "@graph": ld})}</script>')
     data = f'<script type="application/json" id="initial-data">{json_script(initial)}</script>' if initial else ""
@@ -107,7 +116,7 @@ def footer() -> str:
 
 
 def card(p: dict) -> str:
-    img = f'<img src="{e(p["cover"])}" alt="{e(p["title"])}, {e(place(p))}" loading="lazy" />' if p["cover"] else ""
+    img = f'<img src="{e(thumb(p["cover"]))}" alt="{e(p["title"])}, {e(place(p))}" loading="lazy" />' if p["cover"] else ""
     return (f'<article class="pcard"><a class="pcard__link" href="/imovel/{e(p["slug"])}"><div class="pcard__media">{img}</div>'
             f'<div class="pcard__body"><p class="pcard__place">{e(place(p))}</p><h3 class="pcard__title">{e(p["title"])}</h3>'
             f'<p class="pcard__specs">{e(p["summary"])}</p></div></a></article>')
@@ -167,17 +176,20 @@ def not_found(site: dict | None, path: str) -> HTMLResponse:
 
 def home(site: dict, rows: list[dict]) -> HTMLResponse:
     name = site["broker_name"]
+    hero = next((p for p in rows if p["featured"] and p["cover"]), next((p for p in rows if p["cover"]), None))
+    hero_html = (f'<a class="hero__feature" href="/imovel/{e(hero["slug"])}"><img src="{e(thumb(hero["cover"]))}" alt="{e(hero["title"])}, {e(place(hero))}" /></a>'
+                 if hero else "")
     areas = "".join(f'<li><a href="/{p["slug"]}"><strong>{e(p["nav"])}</strong><span>{e(p["teaser"])}</span></a></li>'
                     for p in page_links())
     body = (f'{header(site)}<main><section class="hero"><div class="wrap hero__grid"><div class="hero__copy">'
             f'<h1 class="hero__title">{e(site["headline"])}</h1><p class="hero__lead">Sou corretora de imóveis em Recife. '
-            f'Ajudo você a comprar, alugar ou avaliar um imóvel, do primeiro contato à escritura.</p></div></div></section>'
+            f'Ajudo você a comprar, alugar ou avaliar um imóvel, do primeiro contato à escritura.</p></div>{hero_html}</div></section>'
             f'<section id="imoveis" class="catalog wrap"><h2 class="section-title">Imóveis disponíveis</h2>{grid(rows)}</section>'
             f'<section class="areas wrap"><h2 class="section-title">Onde e como eu atendo</h2><ul class="areas__list">{areas}</ul></section>'
             f'<section id="sobre" class="about wrap"><div class="about__text"><h2 class="section-title">Quem vai te atender</h2>'
             f'<div class="about__bio">{paragraphs(site["about"])}</div><h3>Minha maneira de trabalhar</h3>'
             f'<div class="about__bio">{paragraphs(site["approach"])}</div></div></section></main>{footer()}')
-    return shell(title=HOME_TITLE.format(name=name), desc=HOME_DESC.format(name=name), path="/", body=body, site=site,
+    return shell(title=HOME_TITLE.format(name=name), desc=HOME_DESC.format(name=name), path="/", body=body, site=site, preload=thumb(hero["cover"]) if hero else None,
                  ld=[agent_ld(site), {"@type": "WebSite", "name": f"{name} Imóveis", "url": settings.site_url + "/", "inLanguage": "pt-BR"}],
                  initial={"site": site, "properties": rows, "pages": page_links()})
 
@@ -188,11 +200,12 @@ def property_page(site: dict, p: dict, rows: list[dict]) -> HTMLResponse:
     title = f"{p['title']}: {kind.lower()} em {p['city']}" + (f" ({p['neighborhood']})" if p["neighborhood"] else "")
     photo = f'<div class="mosaic mosaic--1"><img src="{e(p["cover"])}" alt="{e(p["title"])}, {e(place(p))}" /></div>' if p["cover"] else ""
     feats = "".join(f"<li>{e(f)}</li>" for f in p["features"])
+    guides = "".join(f'<p class="guide-link"><a href="/{g["slug"]}">{e(g["nav"])}: como é a região</a></p>' for g in page_links() if in_area(g, p))
     others = [x for x in rows if x["id"] != p["id"]][:3]
     body = (f'{header(site)}<main class="detail"><div class="wrap"><nav class="crumbs"><a href="/">Imóveis</a> / {e(p["city"])}</nav>'
             f'<h1 class="detail__title">{e(p["title"])}</h1><p class="detail__place">{e(STAGES.get(p["stage"], ""))} em {e(place(p))}</p>{photo}'
             f'<article class="detail__main"><p class="detail__summary">{e(p["summary"])}</p><div class="detail__desc">{paragraphs(p["description"])}</div>'
-            f'<h2 class="detail__h2">O que o imóvel oferece</h2><ul class="features">{feats}</ul><p class="legal">{e(p["legal"])}</p></article></div>'
+            f'<h2 class="detail__h2">O que o imóvel oferece</h2><ul class="features">{feats}</ul>{guides}<p class="legal">{e(p["legal"])}</p></article></div>'
             f'<section class="more wrap"><h2 class="section-title">Outros imóveis</h2>{grid(others)}</section></main>{footer()}')
     return shell(title=title, desc=clip(f"{p['summary']} {p['description']}"), path=path, body=body, site=site,
                  image=p["cover"] or OG_IMAGE,
@@ -206,7 +219,7 @@ def local_page(site: dict, page: dict, rows: list[dict]) -> HTMLResponse:
         f'<section><h2 class="detail__h2">{e(s["h2"])}</h2>' + "".join(f"<h3>{e(t)}</h3><p>{e(x)}</p>" for t, x in s["items"]) + "</section>"
         for s in page["sections"])
     faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in page["faq"])
-    mine = [p for p in rows if p["city"] == "Recife" and p["neighborhood"] in page["zone"]] or rows[:3]
+    mine = [p for p in rows if in_area(page, p)] or rows[:3]
     body = (f'{header(site)}<main class="local"><div class="wrap"><nav class="crumbs"><a href="/">Início</a> / {e(page["nav"])}</nav>'
             f'<h1 class="detail__title">{e(page["h1"])}</h1><p class="hero__lead">{e(page["intro"])}</p>{sections}'
             f'<section><h2 class="detail__h2">Perguntas frequentes</h2>{faq}</section>{grid(mine)}</div></main>{footer()}')

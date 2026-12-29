@@ -51,6 +51,9 @@ export interface PageLink {
   slug: string;
   nav: string;
   teaser: string;
+  city: string;
+  /** Bairros da região. Vazio = a cidade inteira. */
+  zone: string[];
 }
 
 /** Página local (zona sul, zona norte, avaliação). O conteúdo vem de api/_crm/pages.py. */
@@ -61,5 +64,4 @@ export interface LocalPageData extends PageLink {
   intro: string;
   sections: { h2: string; items: [string, string][] }[];
   faq: [string, string][];
-  zone: string[];
 }

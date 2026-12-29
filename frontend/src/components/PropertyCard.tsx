@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Property } from '@/lib/types';
-import { STAGE_LABEL, place, priceLabel, safeImg, specs } from '@/lib/format';
+import { STAGE_LABEL, place, priceLabel, safeImg, specs, thumb } from '@/lib/format';
 
 export function PropertyCard({ p }: { p: Property }) {
   const sp = specs(p);
@@ -9,7 +9,7 @@ export function PropertyCard({ p }: { p: Property }) {
       <Link to={`/imovel/${p.slug}`} className="pcard__link">
         <div className="pcard__media">
           {safeImg(p.cover) ? (
-            <img src={safeImg(p.cover)} alt={`${p.title}, ${place(p)}`} loading="lazy" />
+            <img src={thumb(p.cover)} alt={`${p.title}, ${place(p)}`} loading="lazy" />
           ) : (
             <div className="pcard__placeholder" aria-hidden="true" />
           )}

@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { STAGE_LABEL, instagramUrl, place, priceLabel, safeImg, seoTitle, specs } from '@/lib/format';
+import { STAGE_LABEL, inArea, instagramUrl, place, priceLabel, safeImg, seoTitle, specs, thumb } from '@/lib/format';
 import { useSeo } from '@/lib/seo';
 import { ContactButton } from '@/components/ContactButton';
 import { Lightbox } from '@/components/Lightbox';
 import { PropertyCard } from '@/components/PropertyCard';
-import { SiteFooter, SiteHeader, useSite } from '@/components/SiteChrome';
+import { SiteFooter, SiteHeader, usePages, useSite } from '@/components/SiteChrome';
 import { GridIcon, InstagramIcon, PinIcon, ShareIcon, WaveCheck } from '@/components/Icons';
 import { useToast } from '@/components/Toast';
 import { OutLink } from '@/components/OutLink';
@@ -17,6 +17,7 @@ export function PropertyPage() {
   const { slug = '' } = useParams();
   const toast = useToast();
   const { data: site } = useSite();
+  const { data: pages } = usePages();
   const { data: p, isLoading, error } = useQuery({ queryKey: ['property', slug], queryFn: () => api.property(slug) });
   const { data: all } = useQuery({ queryKey: ['properties'], queryFn: api.properties });
   const [open, setOpen] = useState<number | null>(null);
@@ -93,7 +94,7 @@ export function PropertyPage() {
             <div className={`mosaic mosaic--${Math.min(shown.length, 5)}`}>
               {shown.map((ph, i) => (
                 <button key={ph.id} className="mosaic__item" onClick={() => setOpen(i)} aria-label={`Abrir foto ${i + 1}`}>
-                  <img src={safeImg(ph.url)} alt={ph.alt || `${p.title}, foto ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} />
+                  <img src={i === 0 ? safeImg(ph.url) : thumb(ph.url)} alt={ph.alt || `${p.title}, foto ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} />
                 </button>
               ))}
               {p.photos.length > 1 && (
@@ -148,6 +149,13 @@ export function PropertyPage() {
                   </dl>
                 </section>
               )}
+              {(pages ?? [])
+                .filter((g) => inArea(g, p))
+                .map((g) => (
+                  <p key={g.slug} className="guide-link">
+                    <Link to={`/${g.slug}`}>{g.nav}: como é a região</Link>
+                  </p>
+                ))}
               {p.legal && <p className="legal">{p.legal}</p>}
             </article>
 

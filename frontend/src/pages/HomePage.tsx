@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { STAGE_LABEL, place, safeImg } from '@/lib/format';
+import { STAGE_LABEL, place, safeImg, thumb } from '@/lib/format';
 import type { Stage } from '@/lib/types';
 import { PropertyCard } from '@/components/PropertyCard';
 import { ContactLinks, Shoreline, SiteFooter, SiteHeader, usePages, useSite } from '@/components/SiteChrome';
@@ -44,7 +44,7 @@ export function HomePage() {
             </div>
             {hero && (
               <Link to={`/imovel/${hero.slug}`} className="hero__feature">
-                <img src={safeImg(hero.cover)} alt={hero.title} />
+                <img src={thumb(hero.cover)} alt={`${hero.title}, ${place(hero)}`} fetchPriority="high" />
                 <span className="hero__caption">
                   <strong>{hero.title}</strong>
                   <span>
@@ -146,7 +146,7 @@ export function HomePage() {
         <section id="sobre" className="about wrap">
           <div className="about__photo">
             {safeImg(site?.photo_url) ? (
-              <img src={safeImg(site?.photo_url)} alt={`${name}, corretora de imóveis em Recife`} loading="lazy" />
+              <img src={thumb(site?.photo_url)} alt={`${name}, corretora de imóveis em Recife`} loading="lazy" />
             ) : (
               <div className="about__monogram" aria-hidden="true">
                 {(site?.broker_name ?? 'Maria Tereza')

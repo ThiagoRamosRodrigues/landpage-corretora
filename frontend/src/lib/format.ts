@@ -1,4 +1,4 @@
-import type { Property, SiteSettings, Stage } from './types';
+import type { PageLink, Property, SiteSettings, Stage } from './types';
 
 export const STAGE_LABEL: Record<Stage, string> = {
   lancamento: 'Lançamento',
@@ -62,4 +62,14 @@ export function safeImg(url: string | null | undefined): string | undefined {
 export function seoTitle(p: Property): string {
   const rooms = /^\d+$/.test(p.bedrooms) && p.bedrooms !== '1' ? ` de ${p.bedrooms} quartos` : '';
   return `${p.title}: ${p.kind.toLowerCase()}${rooms} em ${p.city}${p.neighborhood ? ` (${p.neighborhood})` : ''}`;
+}
+
+/** O imóvel pertence à região da página? Igual a in_area() em api/_crm/pages.py. */
+export function inArea(page: PageLink, p: Property): boolean {
+  return !!page.city && p.city === page.city && (!page.zone.length || page.zone.includes(p.neighborhood));
+}
+
+/** Versão leve (800 px) das fotos de /seed. Igual a thumb() em web.py; fotos do admin ficam como estão. */
+export function thumb(url: string | null | undefined): string | undefined {
+  return safeImg(url)?.replace(/^\/seed\/([^/]+)\.jpg$/, '/seed/p/$1.webp');
 }

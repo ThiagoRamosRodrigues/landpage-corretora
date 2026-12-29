@@ -34,6 +34,7 @@ PAGES: dict[str, dict] = {
             ["É melhor comprar na beira-mar ou nas ruas de trás?", "Depende do uso. A beira-mar tem vista e procura por temporada, mas o condomínio e os encargos costumam ser maiores. Nas ruas de trás, o mesmo orçamento tende a comprar mais área."],
             ["Quais custos existem além do preço do imóvel?", "Em geral, ITBI, escritura e registro. Em terreno de marinha pode haver laudêmio. Com financiamento, some a avaliação do banco. Eu ajudo a levantar tudo antes da proposta."],
         ],
+        "city": "Recife",
         "zone": ZONA_SUL,
     },
     "imoveis-zona-norte-recife": {
@@ -60,6 +61,7 @@ PAGES: dict[str, dict] = {
             ["Qual bairro da zona norte é melhor para família?", "Não há um só. Casa Forte, Graças, Aflitos e Jaqueira são muito procurados por causa de parques e escolas. O melhor é o que encurta o caminho entre casa, escola e trabalho."],
             ["Tem opção mais em conta perto da zona norte?", "Sim. Vale olhar bairros vizinhos e cidades ao lado, como Paulista e Olinda, onde há lançamentos de 2 quartos com lazer. Mostro as opções lado a lado."],
         ],
+        "city": "Recife",
         "zone": ZONA_NORTE,
     },
     "avaliacao-de-imoveis-recife": {
@@ -86,9 +88,90 @@ PAGES: dict[str, dict] = {
             ["O que preciso separar para a avaliação?", "Endereço, área, número de quartos e vagas, valor do condomínio, IPTU e fotos atuais. A matrícula ajuda bastante, se você tiver."],
             ["A avaliação do banco é a mesma coisa?", "Não. No financiamento, o banco faz a própria avaliação para definir o crédito. A avaliação de mercado serve para você decidir preço e negociar."],
         ],
+        "city": "",
+        "zone": [],
+    },
+    "apartamentos-iputinga-recife": {
+        "nav": "Apartamentos na Iputinga",
+        "teaser": "Zona oeste, perto da Av. Caxangá e da UFPE.",
+        "title": "Apartamentos na Iputinga, Recife: 2 quartos e lançamentos",
+        "description": "Apartamento de 2 quartos na Iputinga, zona oeste do Recife, perto da Av. Caxangá, da BR-101 e da UFPE. Veja lançamentos e fale com a corretora Maria Tereza.",
+        "h1": "Apartamentos na Iputinga, Recife",
+        "intro": "A Iputinga fica na zona oeste, entre a Av. Caxangá e o rio Capibaribe. É um bairro para quem quer sair rápido para a universidade, a BR-101 ou o centro sem pagar o preço das áreas mais disputadas.",
+        "sections": [
+            {"h2": "Como é morar na Iputinga", "items": [
+                ["Deslocamento", "A Av. Caxangá liga o bairro ao centro e tem corredor de ônibus. A BR-101 fica perto para quem trabalha em outra cidade da região."],
+                ["Estudo e trabalho", "A UFPE está a poucos minutos, o que também ajuda quem pensa em comprar para alugar a estudantes e servidores."],
+                ["Dia a dia", "Supermercados, academias, hospitais e comércio de rua ficam no próprio bairro e nos vizinhos, como Cordeiro, Várzea e Caxangá."],
+            ]},
+            {"h2": "O que conferir antes de comprar", "items": [
+                ["Vaga de garagem", "Em condomínios novos e compactos, pode haver bem menos vagas do que apartamentos. Se você tem carro, essa é a primeira pergunta."],
+                ["Rua e entorno", "Visite em horários diferentes e pergunte aos vizinhos como a rua fica em dia de chuva forte."],
+                ["Renda e entrada", "Simule o financiamento antes de escolher a unidade. Assim você visita só o que cabe no orçamento."],
+            ]},
+        ],
+        "faq": [
+            ["A Iputinga fica em qual zona do Recife?", "Na zona oeste, perto de Cordeiro, Caxangá, Várzea e Cidade Universitária."],
+            ["Dá para usar o FGTS na compra?", "Em geral sim, se você e o imóvel atenderem às regras do FGTS e do financiamento. O banco confirma isso na análise de crédito."],
+        ],
+        "city": "Recife",
+        "zone": ["Iputinga", "Cordeiro", "Caxangá", "Várzea", "Engenho do Meio", "Cidade Universitária", "Torrões"],
+    },
+    "apartamentos-paulista-pe": {
+        "nav": "Apartamentos em Paulista",
+        "teaser": "Fragoso, Janga, Pau Amarelo e região de Rio Doce.",
+        "title": "Apartamentos em Paulista, PE: 2 quartos e lançamentos",
+        "description": "Apartamento de 2 quartos em Paulista, PE, perto de Olinda e Rio Doce. Compare os bairros, veja lançamentos com lazer e fale com a corretora Maria Tereza.",
+        "h1": "Apartamentos em Paulista, PE",
+        "intro": "Paulista faz divisa com Olinda, ao norte do Recife, e tem bairros de praia e bairros residenciais mais em conta. É uma alternativa para quem procura na zona norte e quer condomínio com lazer.",
+        "sections": [
+            {"h2": "Onde procurar em Paulista", "items": [
+                ["Fragoso e região de Rio Doce", "Na divisa com Olinda, com acesso pela PE-15. Boa opção para quem trabalha em Olinda ou no Recife."],
+                ["Janga e Pau Amarelo", "Bairros à beira-mar, para quem quer morar perto da praia o ano todo."],
+                ["Centro e Maranguape", "Comércio, serviços e transporte por perto, com imóveis de vários tamanhos."],
+            ]},
+            {"h2": "O que conferir antes de comprar", "items": [
+                ["Tempo até o trabalho", "Faça o trajeto no seu horário real, de carro ou de ônibus, antes de decidir."],
+                ["Custo mensal completo", "Some parcela, condomínio, IPTU e transporte. O imóvel mais barato nem sempre é o que custa menos por mês."],
+                ["Registro de incorporação", "Em lançamento, confira o número do registro no cartório. Ele mostra que o empreendimento pode ser vendido."],
+            ]},
+        ],
+        "faq": [
+            ["O Pontal de Maracaípe fica na praia de Maracaípe?", "Não. Apesar do nome, ele fica no Fragoso, em Paulista, na região de Rio Doce. A praia de Maracaípe fica em Ipojuca, no litoral sul."],
+            ["Vale a pena morar em Paulista e trabalhar no Recife?", "Para muita gente, sim, porque o mesmo orçamento costuma comprar mais lazer e espaço. O que decide é o seu trajeto no horário de pico."],
+        ],
+        "city": "Paulista",
+        "zone": [],
+    },
+    "vender-imovel-recife": {
+        "nav": "Vender seu imóvel",
+        "teaser": "Preço, documentos e anúncio, passo a passo.",
+        "title": "Vender imóvel em Recife: preço, documentos e anúncio",
+        "description": "Quer vender apartamento ou casa em Recife? Veja como definir o preço, quais documentos separar e como anunciar com a corretora e avaliadora Maria Tereza.",
+        "h1": "Vender seu imóvel em Recife",
+        "intro": "Vender bem começa antes do anúncio: preço certo, documento em ordem e fotos que mostram o imóvel como ele é. Eu acompanho você do primeiro contato até a escritura.",
+        "sections": [
+            {"h2": "O caminho da venda", "items": [
+                ["1. Definir o preço", "Comparar com imóveis parecidos na mesma área e considerar conservação, andar, vagas e condomínio."],
+                ["2. Separar os documentos", "Matrícula atualizada, IPTU, declaração do condomínio e documentos dos proprietários. Pendência descoberta tarde costuma atrasar ou derrubar a venda."],
+                ["3. Preparar e fotografar", "Luz natural, ambientes livres e pequenos reparos feitos. A primeira foto decide se a pessoa clica."],
+                ["4. Anunciar e receber visitas", "Informação completa filtra curiosos e traz quem tem perfil para comprar."],
+                ["5. Negociar e assinar", "Proposta por escrito, prazos claros e conferência de tudo antes do contrato e da escritura."],
+            ]},
+        ],
+        "faq": [
+            ["Posso vender um imóvel financiado?", "Sim. O saldo devedor é quitado na venda ou o comprador financia, e o banco participa do processo. Tenha em mãos o saldo atualizado."],
+            ["Posso vender um imóvel de inventário?", "Depende da fase. Em geral é preciso terminar o inventário ou ter autorização para a venda. Vale consultar o advogado da família antes de anunciar."],
+        ],
+        "city": "",
         "zone": [],
     },
 }
+
+
+def in_area(page: dict, p: dict) -> bool:
+    """O imóvel pertence à região da página? zone vazio = a cidade inteira; city vazio = página de serviço."""
+    return bool(page["city"]) and p["city"] == page["city"] and (not page["zone"] or p["neighborhood"] in page["zone"])
 
 
 def public_page(slug: str) -> dict | None:
@@ -97,4 +180,4 @@ def public_page(slug: str) -> dict | None:
 
 
 def page_links() -> list[dict]:
-    return [{"slug": s, "nav": p["nav"], "teaser": p["teaser"]} for s, p in PAGES.items()]
+    return [{"slug": s, "nav": p["nav"], "teaser": p["teaser"], "city": p["city"], "zone": p["zone"]} for s, p in PAGES.items()]

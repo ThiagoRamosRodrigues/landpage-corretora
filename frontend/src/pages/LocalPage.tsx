@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
+import { inArea } from '@/lib/format';
 import { useSeo } from '@/lib/seo';
 import { ContactButton } from '@/components/ContactButton';
 import { PropertyCard } from '@/components/PropertyCard';
@@ -23,7 +24,7 @@ export function LocalPage() {
     );
   }
 
-  const mine = (all ?? []).filter((p) => p.city === 'Recife' && page.zone.includes(p.neighborhood));
+  const mine = (all ?? []).filter((p) => inArea(page, p));
   const shown = mine.length ? mine : (all ?? []).slice(0, 3);
   const contact = <ContactButton className="btn btn--sea" label="Chamar no WhatsApp" message={`Vim pela página "${page.h1}" e quero conversar.`} />;
 
@@ -71,7 +72,7 @@ export function LocalPage() {
           {shown.length > 0 && (
             <section>
               <h2 className="section-title">{mine.length ? 'Imóveis nesta região' : 'Imóveis em destaque'}</h2>
-              {!mine.length && page.zone.length > 0 && (
+              {!mine.length && page.city && (
                 <p className="local__note">Ainda não publiquei imóveis desta região aqui. Me diga o que procura e eu busco opções. Enquanto isso, veja outros endereços:</p>
               )}
               <div className="grid">
