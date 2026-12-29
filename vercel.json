@@ -10,6 +10,14 @@
       "includeFiles": "api/_crm/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "landpage-corretora.vercel.app" }],
+      "destination": "https://mariaterezacorretora.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/admin", "destination": "/app.html" },
