@@ -43,6 +43,9 @@ export interface SiteSettings {
   google_verification: string;
   whatsapp: string;
   instagram: string;
+  /** Link da página ou, sem link, só o nome dela no Facebook. */
+  facebook: string;
+  full_name: string;
   website: string;
   photo_url: string;
 }

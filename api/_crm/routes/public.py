@@ -10,7 +10,7 @@ from ..properties import get_property, list_properties
 
 router = APIRouter()
 
-SETTINGS_PUBLIC = "broker_name, creci, headline, about, approach, email, whatsapp, instagram, website, photo_url, google_verification"
+SETTINGS_PUBLIC = "broker_name, creci, headline, about, approach, email, whatsapp, instagram, facebook, full_name, website, photo_url, google_verification"
 
 
 def read_site(db: Db) -> dict:

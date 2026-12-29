@@ -39,7 +39,7 @@ export function HomePage() {
                 <a href="#imoveis" className="btn btn--sea">
                   Ver imóveis
                 </a>
-                <ContactButton className="btn btn--ghost" label="Chamar no WhatsApp" message="Vim pelo seu site e quero ajuda para encontrar um imóvel." />
+                <ContactButton className="btn btn--ghost" label="Chamar no WhatsApp" message="Quero ajuda para encontrar um imóvel." />
               </div>
             </div>
             {hero && (
@@ -156,13 +156,13 @@ export function HomePage() {
                   .join('')}
               </div>
             )}
+            <p className="about__name">
+              {site?.full_name || name}
+              {site?.creci && <span>CRECI {site.creci}</span>}
+            </p>
           </div>
           <div className="about__text">
             <h2 className="section-title">Quem vai te atender</h2>
-            <p className="about__name">
-              {site?.broker_name ?? 'Maria Tereza'}
-              {site?.creci && <span>CRECI {site.creci}</span>}
-            </p>
             {site?.about && <Paragraphs className="about__bio" text={site.about} />}
             {site?.approach && (
               <>
@@ -178,7 +178,7 @@ export function HomePage() {
           <div className="wrap contact__inner">
             <h2 className="contact__title">Encontrou um imóvel ou quer uma indicação?</h2>
             <p>Me mande uma mensagem com o bairro ou a praia, o tamanho e a faixa de valor que você procura.</p>
-            <ContactButton className="btn btn--white" label="Mandar mensagem" message="Vim pelo seu site e quero ajuda para encontrar um imóvel." />
+            <ContactButton className="btn btn--white" label="Mandar mensagem" message="Quero ajuda para encontrar um imóvel." />
             <ContactLinks />
           </div>
         </section>

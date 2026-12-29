@@ -141,6 +141,8 @@ def agent_ld(site: dict) -> dict:
     if site.get("whatsapp"):
         out["telephone"] = "+" + site["whatsapp"]
     same = [f"https://instagram.com/{site['instagram']}"] if site.get("instagram") else []
+    if str(site.get("facebook")).startswith("http"):
+        same.append(site["facebook"])
     if site.get("website"):
         same.append(site["website"])
     if same:
@@ -186,7 +188,7 @@ def home(site: dict, rows: list[dict]) -> HTMLResponse:
             f'Ajudo você a comprar, alugar ou avaliar um imóvel, do primeiro contato à escritura.</p></div>{hero_html}</div></section>'
             f'<section id="imoveis" class="catalog wrap"><h2 class="section-title">Imóveis disponíveis</h2>{grid(rows)}</section>'
             f'<section class="areas wrap"><h2 class="section-title">Onde e como eu atendo</h2><ul class="areas__list">{areas}</ul></section>'
-            f'<section id="sobre" class="about wrap"><div class="about__text"><h2 class="section-title">Quem vai te atender</h2>'
+            f'<section id="sobre" class="about wrap"><div class="about__photo"><img src="{e(thumb(site["photo_url"]))}" alt="{e(name)}, corretora de imóveis em Recife" loading="lazy" /><p class="about__name">{e(site["full_name"] or name)}</p></div><div class="about__text"><h2 class="section-title">Quem vai te atender</h2>'
             f'<div class="about__bio">{paragraphs(site["about"])}</div><h3>Minha maneira de trabalhar</h3>'
             f'<div class="about__bio">{paragraphs(site["approach"])}</div></div></section></main>{footer()}')
     return shell(title=HOME_TITLE.format(name=name), desc=HOME_DESC.format(name=name), path="/", body=body, site=site, preload=thumb(hero["cover"]) if hero else None,

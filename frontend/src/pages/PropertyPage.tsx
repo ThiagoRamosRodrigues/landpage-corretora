@@ -38,7 +38,7 @@ export function PropertyPage() {
   }
 
   const sp = specs(p);
-  const message = `Tenho interesse no ${p.title} (${p.city}/${p.state}). ${window.location.href}`;
+  const message = `Tenho interesse no ${p.title} (${p.city}/${p.state}). Link: ${window.location.href}`;
   const ig = instagramUrl(site);
   const others = (all ?? []).filter((x) => x.id !== p.id).slice(0, 3);
   const shown = p.photos.slice(0, 5);

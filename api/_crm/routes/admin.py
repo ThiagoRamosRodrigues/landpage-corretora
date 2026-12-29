@@ -134,9 +134,10 @@ async def save_site(request: Request, db: Db = Depends(get_db)):
     db.execute(
         """UPDATE site_settings SET broker_name = %s, creci = %s, headline = %s, about = %s, whatsapp = %s,
                   instagram = %s, website = %s, email = %s, approach = %s,
-                  google_verification = %s, updated_at = (now() AT TIME ZONE 'UTC') WHERE id = 1""",
+                  google_verification = %s, facebook = %s, full_name = %s, updated_at = (now() AT TIME ZONE 'UTC') WHERE id = 1""",
         (text("broker_name", 120) or "Maria Tereza", text("creci", 40), text("headline", 200), text("about", 2000),
-         whatsapp, instagram, website, email, text("approach", 2000), verification),
+         whatsapp, instagram, website, email, text("approach", 2000), verification,
+         text("facebook", 255), text("full_name", 160)),
     )
     return ok_data(db.one("SELECT * FROM site_settings WHERE id = 1"))
 

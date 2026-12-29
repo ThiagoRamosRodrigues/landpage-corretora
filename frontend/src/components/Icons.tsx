@@ -22,6 +22,12 @@ export const MailIcon = (p: P) => (
     <path d="M4.5 7.5 12 13l7.5-5.5" />
   </svg>
 );
+export const FacebookIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12.5 20.3v-8c0-1.8.8-2.8 2.8-2.6M10 13.2h4.8" />
+  </svg>
+);
 export const GlobeIcon = (p: P) => (
   <svg {...base} {...p}>
     <circle cx="12" cy="12" r="8.5" />

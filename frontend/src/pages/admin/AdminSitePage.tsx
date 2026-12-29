@@ -6,7 +6,7 @@ import { compressImage } from '@/lib/image';
 import type { SiteSettings } from '@/lib/types';
 import { useToast } from '@/components/Toast';
 
-const EMPTY: SiteSettings = { broker_name: '', creci: '', headline: '', about: '', approach: '', email: '', google_verification: '', whatsapp: '', instagram: '', website: '', photo_url: '' };
+const EMPTY: SiteSettings = { broker_name: '', creci: '', headline: '', about: '', approach: '', email: '', google_verification: '', whatsapp: '', instagram: '', facebook: '', full_name: '', website: '', photo_url: '' };
 
 export function AdminSitePage() {
   const qc = useQueryClient();
@@ -73,6 +73,10 @@ export function AdminSitePage() {
               <input value={form.instagram} onChange={(e) => set('instagram', e.target.value)} placeholder="@usuario" />
             </label>
             <label className="field">
+              <span>Facebook</span>
+              <input value={form.facebook} onChange={(e) => set('facebook', e.target.value)} maxLength={255} placeholder="https://facebook.com/suapagina" />
+            </label>
+            <label className="field">
               <span>Site</span>
               <input value={form.website} onChange={(e) => set('website', e.target.value)} placeholder="www.seusite.com.br" />
             </label>
@@ -89,6 +93,10 @@ export function AdminSitePage() {
                 <input value={form.creci} onChange={(e) => set('creci', e.target.value)} maxLength={40} placeholder="00000-PE" />
               </label>
             </div>
+            <label className="field">
+              <span>Nome completo (abaixo da foto)</span>
+              <input value={form.full_name} onChange={(e) => set('full_name', e.target.value)} maxLength={160} />
+            </label>
             <label className="field">
               <span>Título do topo do site</span>
               <input value={form.headline} onChange={(e) => set('headline', e.target.value)} maxLength={200} />

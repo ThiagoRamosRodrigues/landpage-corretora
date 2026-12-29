@@ -73,3 +73,8 @@ export function inArea(page: PageLink, p: Property): boolean {
 export function thumb(url: string | null | undefined): string | undefined {
   return safeImg(url)?.replace(/^\/seed\/([^/]+)\.jpg$/, '/seed/p/$1.webp');
 }
+
+/** Início de toda mensagem pronta: avisa que o cliente veio pelo site. */
+export function greeting(site: SiteSettings | undefined): string {
+  return `Olá, ${site?.broker_name ?? 'Maria Tereza'}! Encontrei você pelo seu site, mariaterezacorretora.com.`;
+}

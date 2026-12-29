@@ -1,10 +1,10 @@
-import { mailUrl, whatsappUrl } from '@/lib/format';
+import { greeting, mailUrl, whatsappUrl } from '@/lib/format';
 import { MailIcon, WhatsAppIcon } from './Icons';
 import { OutLink } from './OutLink';
 import { useSite } from './SiteChrome';
 
 interface Props {
-  /** Mensagem pronta, sem a saudação. */
+  /** Mensagem pronta, sem a saudação (ver greeting). */
   message: string;
   label: string;
   className: string;
@@ -14,7 +14,7 @@ interface Props {
 /** Botão principal de contato: WhatsApp quando houver número; senão, e-mail. */
 export function ContactButton({ message, label, className, hideLabelOnPhone }: Props) {
   const { data: site } = useSite();
-  const text = `Olá, ${site?.broker_name ?? 'Maria Tereza'}! ${message}`;
+  const text = `${greeting(site)} ${message}`;
   const wa = whatsappUrl(site, text);
   const mail = mailUrl(site, text);
   const byMail = !wa && !!mail;

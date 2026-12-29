@@ -325,16 +325,16 @@
 /* ---------- Sobre ---------- */
 .about {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 420px 1fr;
   gap: 56px;
   align-items: center;
   padding: 24px 0 96px;
 }
 .about__photo img,
 .about__monogram {
-  width: 280px;
+  width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 140px 140px var(--r-photo) var(--r-photo);
+  border-radius: 210px 210px var(--r-photo) var(--r-photo);
   object-fit: cover;
 }
 .about__monogram {
@@ -347,12 +347,16 @@
   color: #8a7448;
 }
 .about__name {
-  margin-top: 16px;
-  font-size: 20px;
-  font-weight: 600;
+  max-width: 420px;
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
 }
 .about__name span {
-  margin-left: 12px;
+  display: block;
+  margin-top: 4px;
   font-size: 15px;
   font-weight: 400;
   color: var(--muted);
@@ -370,7 +374,7 @@
   }
   .about__photo img,
   .about__monogram {
-    width: 200px;
+    max-width: 420px;
   }
 }
 
@@ -947,4 +951,9 @@
 .guide-link a {
   color: var(--sea);
   font-weight: 600;
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .about {
+    grid-template-columns: 300px 1fr;
+  }
 }

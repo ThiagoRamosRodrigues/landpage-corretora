@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { instagramUrl, phoneLabel, whatsappUrl } from '@/lib/format';
+import { greeting, instagramUrl, phoneLabel, whatsappUrl } from '@/lib/format';
 import { ContactButton } from './ContactButton';
-import { GlobeIcon, InstagramIcon, MailIcon, WhatsAppIcon } from './Icons';
+import { FacebookIcon, GlobeIcon, InstagramIcon, MailIcon, WhatsAppIcon } from './Icons';
 import { OutLink } from './OutLink';
 
 export function useSite() {
@@ -24,7 +24,7 @@ export function SiteHeader({ tone = 'sky' }: { tone?: 'sky' | 'white' }) {
           <Link to="/#sobre">Sobre</Link>
           <Link to="/#contato">Contato</Link>
         </nav>
-        <ContactButton className="btn btn--sea btn--sm" label="Conversar" message="Vim pelo seu site e quero saber mais sobre os imóveis." hideLabelOnPhone />
+        <ContactButton className="btn btn--sea btn--sm" label="Conversar" message="Quero saber mais sobre os imóveis." hideLabelOnPhone />
       </div>
     </header>
   );
@@ -32,7 +32,7 @@ export function SiteHeader({ tone = 'sky' }: { tone?: 'sky' | 'white' }) {
 
 export function ContactLinks({ variant = 'row' }: { variant?: 'row' | 'stack' }) {
   const { data: site } = useSite();
-  const wa = whatsappUrl(site, `Olá, ${site?.broker_name ?? 'Maria Tereza'}! Vim pelo seu site.`);
+  const wa = whatsappUrl(site, `${greeting(site)} Quero conversar sobre imóveis.`);
   const ig = instagramUrl(site);
   const web = site?.website || null;
   return (
@@ -54,11 +54,20 @@ export function ContactLinks({ variant = 'row' }: { variant?: 'row' | 'stack' })
           <InstagramIcon /> <span>{site?.instagram ? `@${site.instagram}` : 'Instagram'}</span>
         </OutLink>
       </li>
-      <li>
-        <OutLink href={web} pendingText="O site será adicionado em breve.">
-          <GlobeIcon /> <span>{web ? web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : 'Site'}</span>
-        </OutLink>
-      </li>
+      {site?.facebook && (
+        <li>
+          <OutLink href={/^https?:/.test(site.facebook) ? site.facebook : null} pendingText={`No Facebook, procure por "${site.facebook}".`}>
+            <FacebookIcon /> <span>{/^https?:/.test(site.facebook) ? 'Facebook' : site.facebook}</span>
+          </OutLink>
+        </li>
+      )}
+      {web && (
+        <li>
+          <OutLink href={web}>
+            <GlobeIcon /> <span>{web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+          </OutLink>
+        </li>
+      )}
     </ul>
   );
 }

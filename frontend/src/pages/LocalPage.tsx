@@ -26,7 +26,7 @@ export function LocalPage() {
 
   const mine = (all ?? []).filter((p) => inArea(page, p));
   const shown = mine.length ? mine : (all ?? []).slice(0, 3);
-  const contact = <ContactButton className="btn btn--sea" label="Chamar no WhatsApp" message={`Vim pela página "${page.h1}" e quero conversar.`} />;
+  const contact = <ContactButton className="btn btn--sea" label="Chamar no WhatsApp" message={`Vi a página "${page.h1}" e quero conversar.`} />;
 
   return (
     <>
