@@ -178,6 +178,7 @@ def not_found(site: dict | None, path: str) -> HTMLResponse:
 
 def home(site: dict, rows: list[dict]) -> HTMLResponse:
     name = site["broker_name"]
+    creci = f" - CRECI {e(site['creci'])}" if site["creci"] else ""
     hero = next((p for p in rows if p["featured"] and p["cover"]), next((p for p in rows if p["cover"]), None))
     hero_html = (f'<a class="hero__feature" href="/imovel/{e(hero["slug"])}"><img src="{e(thumb(hero["cover"]))}" alt="{e(hero["title"])}, {e(place(hero))}" /></a>'
                  if hero else "")
@@ -188,8 +189,8 @@ def home(site: dict, rows: list[dict]) -> HTMLResponse:
             f'Ajudo você a comprar, alugar ou avaliar um imóvel, do primeiro contato à escritura.</p></div>{hero_html}</div></section>'
             f'<section id="imoveis" class="catalog wrap"><h2 class="section-title">Imóveis disponíveis</h2>{grid(rows)}</section>'
             f'<section class="areas wrap"><h2 class="section-title">Onde e como eu atendo</h2><ul class="areas__list">{areas}</ul></section>'
-            f'<section id="sobre" class="about wrap"><div class="about__photo"><img src="{e(thumb(site["photo_url"]))}" alt="{e(name)}, corretora de imóveis em Recife" loading="lazy" /><p class="about__name">{e(site["full_name"] or name)}</p></div><div class="about__text"><h2 class="section-title">Quem vai te atender</h2>'
-            f'<div class="about__bio">{paragraphs(site["about"])}</div><h3>Minha maneira de trabalhar</h3>'
+            f'<section id="sobre" class="about wrap"><div class="about__photo"><img src="{e(thumb(site["photo_url"]))}" alt="{e(name)}, corretora de imóveis em Recife" loading="lazy" /></div><p class="about__name">{e(site["full_name"] or name)}{creci}</p><div class="about__text"><h2 class="section-title">Quem vai te atender</h2>'
+            f'<div class="about__bio">{paragraphs(site["about"])}</div></div><div class="about__approach"><h3 class="about__h3">Minha maneira de trabalhar</h3>'
             f'<div class="about__bio">{paragraphs(site["approach"])}</div></div></section></main>{footer()}')
     return shell(title=HOME_TITLE.format(name=name), desc=HOME_DESC.format(name=name), path="/", body=body, site=site, preload=thumb(hero["cover"]) if hero else None,
                  ld=[agent_ld(site), {"@type": "WebSite", "name": f"{name} Imóveis", "url": settings.site_url + "/", "inLanguage": "pt-BR"}],

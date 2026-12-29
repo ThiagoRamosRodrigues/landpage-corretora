@@ -156,21 +156,21 @@ export function HomePage() {
                   .join('')}
               </div>
             )}
-            <p className="about__name">
-              {site?.full_name || name}
-              {site?.creci && <span>CRECI {site.creci}</span>}
-            </p>
           </div>
+          <p className={`about__name ${site?.creci ? 'about__name--creci' : ''}`}>
+            {site?.full_name || name}
+            {site?.creci && ` - CRECI ${site.creci}`}
+          </p>
           <div className="about__text">
             <h2 className="section-title">Quem vai te atender</h2>
             {site?.about && <Paragraphs className="about__bio" text={site.about} />}
-            {site?.approach && (
-              <>
-                <h3 className="about__h3">Minha maneira de trabalhar</h3>
-                <Paragraphs className="about__bio" text={site.approach} />
-              </>
-            )}
           </div>
+          {site?.approach && (
+            <div className="about__approach">
+              <h3 className="about__h3">Minha maneira de trabalhar</h3>
+              <Paragraphs className="about__bio" text={site.approach} />
+            </div>
+          )}
         </section>
 
         <section id="contato" className="contact">

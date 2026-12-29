@@ -322,20 +322,32 @@
   background: var(--sky);
 }
 
-/* ---------- Sobre ---------- */
+/* ---------- Sobre ----------
+   Duas linhas: a foto tem a altura do texto "Quem vai te atender" e termina onde começa
+   "Minha maneira de trabalhar"; o nome fica embaixo da foto, ao lado desse segundo texto. */
 .about {
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: 440px 1fr;
+  grid-template-areas:
+    'photo text'
+    'name approach';
+  gap: 32px 56px;
   padding: 24px 0 96px;
+}
+.about__photo {
+  grid-area: photo;
+  position: relative;
+  min-height: 440px;
 }
 .about__photo img,
 .about__monogram {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 210px 210px var(--r-photo) var(--r-photo);
+  height: 100%;
+  border-radius: 150px 150px var(--r-photo) var(--r-photo);
   object-fit: cover;
+  object-position: 50% 15%;
 }
 .about__monogram {
   display: grid;
@@ -347,34 +359,46 @@
   color: #8a7448;
 }
 .about__name {
-  max-width: 420px;
-  margin-top: 20px;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.25;
+  grid-area: name;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.4vw, 42px);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-align: center;
+  text-wrap: balance;
 }
-.about__name span {
-  display: block;
-  margin-top: 4px;
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--muted);
+/* Com CRECI, um pouco menor para caber numa linha só no computador. */
+.about__name--creci {
+  font-size: clamp(24px, 2.6vw, 33px);
+}
+.about__text {
+  grid-area: text;
+}
+.about__approach {
+  grid-area: approach;
 }
 .about__bio {
-  margin-top: 12px;
+  margin-top: 16px;
   max-width: 60ch;
-  font-size: 18px;
-  color: #2c4a57;
+  font-size: 19px;
+}
+@media (max-width: 1000px) {
+  .about {
+    grid-template-columns: 320px 1fr;
+    column-gap: 36px;
+  }
 }
 @media (max-width: 760px) {
   .about {
     grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-areas: 'photo' 'name' 'text' 'approach';
+    gap: 24px;
   }
-  .about__photo img,
-  .about__monogram {
-    max-width: 420px;
+  .about__photo {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 }
 
@@ -856,7 +880,6 @@
   margin-top: 12px;
 }
 .about__h3 {
-  margin-top: 32px;
   font-size: 24px;
   font-stretch: 85%;
 }
@@ -951,9 +974,4 @@
 .guide-link a {
   color: var(--sea);
   font-weight: 600;
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .about {
-    grid-template-columns: 300px 1fr;
-  }
 }
