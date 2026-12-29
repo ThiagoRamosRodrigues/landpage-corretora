@@ -116,7 +116,7 @@ async def save_site(request: Request, db: Db = Depends(get_db)):
     if whatsapp and not 12 <= len(whatsapp) <= 13:
         raise ApiError(422, "WhatsApp inválido. Use DDD + número, ex.: 81 99999-9999.")
     instagram = text("instagram", 120).lstrip("@")
-    instagram = re.sub(r"^https?://(www\.)?instagram\.com/", "", instagram).strip("/")
+    instagram = re.sub(r"^https?://(www\.)?instagram\.com/", "", instagram).split("?")[0].strip("/")
     website = text("website", 255)
     if website and not re.match(r"^https?://", website, re.I):
         website = "https://" + website
