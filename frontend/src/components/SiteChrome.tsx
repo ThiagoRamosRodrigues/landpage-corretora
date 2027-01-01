@@ -76,6 +76,8 @@ export function usePages() {
   return useQuery({ queryKey: ['pages'], queryFn: api.pages, staleTime: Infinity });
 }
 
+const DEV_WHATSAPP = `https://wa.me/5581991203914?text=${encodeURIComponent('Olá, Thiago! Vi seu contato no site mariaterezacorretora.com.')}`;
+
 export function SiteFooter() {
   const { data: site } = useSite();
   const { data: pages } = usePages();
@@ -98,6 +100,13 @@ export function SiteFooter() {
         )}
         <p className="site-footer__fine">
           Imagens e informações fornecidas pelas construtoras, sujeitas a alteração. <Link to="/admin">Área da corretora</Link>
+        </p>
+        {/* <a> comum, e não OutLink: este clique não pode contar como contato da corretora nos Resultados. */}
+        <p className="site-footer__dev">
+          Desenvolvedor deste website:{' '}
+          <a href={DEV_WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Falar com Thiago Rodrigues Ramos, desenvolvedor deste website, no WhatsApp">
+            <WhatsAppIcon width={16} height={16} /> Thiago Rodrigues Ramos, (81) 99120-3914
+          </a>
         </p>
       </div>
     </footer>

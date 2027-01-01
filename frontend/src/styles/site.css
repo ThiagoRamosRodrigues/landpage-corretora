@@ -502,6 +502,18 @@
 .site-footer__fine a {
   color: #b9cfd8;
 }
+.site-footer__dev {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: #8eaab6;
+}
+.site-footer__dev a {
+  color: #b9cfd8;
+}
+.site-footer__dev svg {
+  margin-right: 2px;
+  vertical-align: -3px;
+}
 @media (max-width: 760px) {
   .site-footer__row {
     grid-template-columns: 1fr;
@@ -768,6 +780,10 @@
   }
   .detail {
     padding-bottom: 104px;
+  }
+  /* O botão fixo não pode cobrir a última linha do rodapé. */
+  .detail + .site-footer {
+    padding-bottom: 96px;
   }
 }
 
